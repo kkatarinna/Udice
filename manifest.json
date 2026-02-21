@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail First Mail Grabber",
+  "version": "1.0",
+  "description": "Fetch first Gmail message including headers.",
+  "permissions": [
+    "activeTab",
+    "identity",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://mail.google.com/*"
+  ],
+  "oauth2": {
+    "client_id": "id.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ]
+  },
+    "content_scripts": [
+      {
+        "matches": ["https://*.mail.google.com/*"],
+        "js": ["content.js"],
+        "all_frames": true
+      }
+    ],  
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
